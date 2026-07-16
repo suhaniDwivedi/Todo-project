@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Ticket 1 — Missing Authentication URLs",
+    "ticket_slug": "ticket-1",
+    "description": "The authentication routes (register, login, logout) are inaccessible because the authentication app's URLs are missing from the main project's url patterns. You will need to include the authentication URLs in the main urls.py file so that users can authenticate.",
+    "xp_reward": 120,
+    "tasks": [
+      {
+        "title": "Task 1.1.1 — Include authentication.urls",
+        "task_slug": "task-1-1-1",
+        "description": "Modify todo_debug_lab/urls.py to include 'authentication.urls' under the 'api/auth/' path.",
+        "points": 120,
+        "method": "Django Test Client Assertion",
+        "order_index": 1
+      }
+    ],
+    "order_index": 1,
+    "difficulty": "EASY"
+  }
+]
