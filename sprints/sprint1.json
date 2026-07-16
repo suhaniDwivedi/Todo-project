@@ -16,5 +16,23 @@
     ],
     "order_index": 1,
     "difficulty": "EASY"
+  },
+  {
+    "title": "Ticket 2 — Missing Logout Route",
+    "ticket_slug": "ticket-2",
+    "description": "Users are currently unable to log out because the logout URL pattern is missing from the authentication URLs configuration. You need to add the logout route so that users can securely end their session.",
+    "xp_reward": 100,
+    "tasks": [
+      {
+        "title": "Task 1.2.1 — Add Logout URL",
+        "task_slug": "task-1-2-1",
+        "description": "Add a path for 'logout/' mapping to LogoutView in authentication/urls.py.",
+        "points": 100,
+        "method": "Django Test Client Assertion",
+        "order_index": 1
+      }
+    ],
+    "order_index": 2,
+    "difficulty": "EASY"
   }
 ]
