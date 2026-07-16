@@ -1,0 +1,166 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App | Premium Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Auth Section -->
+        <section id="auth-section" class="glass-panel auth-panel">
+            <h1 class="logo-text">Todo<span>Pro</span></h1>
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="app.switchAuthTab('login')">Login</button>
+                <button class="tab-btn" onclick="app.switchAuthTab('register')">Register</button>
+            </div>
+            
+            <form id="login-form" class="auth-form active" onsubmit="app.handleLogin(event)">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn primary-btn">Sign In</button>
+            </form>
+            
+            <form id="register-form" class="auth-form hidden" onsubmit="app.handleRegister(event)">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="register-username" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <button type="submit" class="btn primary-btn">Sign Up</button>
+            </form>
+            <div id="auth-error" class="error-msg"></div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="dashboard-panel hidden">
+            <header class="glass-header">
+                <h1 class="logo-text">Todo<span>Pro</span></h1>
+                <div class="user-controls">
+                    <span id="user-greeting">Welcome!</span>
+                    <button class="btn logout-btn" onclick="app.handleLogout()">Logout</button>
+                </div>
+            </header>
+
+            <main class="dashboard-grid">
+                <!-- Categories Sidebar -->
+                <aside class="glass-card categories-card">
+                    <div class="card-header">
+                        <h2>Categories</h2>
+                        <button class="icon-btn" onclick="app.showCategoryModal()">+</button>
+                    </div>
+                    <ul id="categories-list" class="item-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </aside>
+
+                <!-- Todos Main Area -->
+                <div class="glass-card todos-card">
+                    <div class="card-header">
+                        <h2 id="current-category-title">All Tasks</h2>
+                        <button class="btn primary-btn" onclick="app.showTodoModal()">+ New Task</button>
+                    </div>
+                    <div class="filters">
+                        <input type="text" id="search-input" placeholder="Search tasks..." onkeyup="app.handleSearch()">
+                        <select id="status-filter" onchange="app.handleFilter()">
+                            <option value="">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                    <ul id="todos-list" class="todo-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </main>
+        </section>
+
+        <!-- Modals -->
+        <div id="todo-modal" class="modal-backdrop hidden">
+            <div class="glass-modal">
+                <div class="modal-header">
+                    <h3 id="todo-modal-title">New Task</h3>
+                    <button class="close-btn" onclick="app.closeModals()">&times;</button>
+                </div>
+                <form id="todo-form" onsubmit="app.saveTodo(event)">
+                    <input type="hidden" id="todo-id">
+                    <div class="input-group">
+                        <label>Title</label>
+                        <input type="text" id="todo-title" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Description</label>
+                        <textarea id="todo-description" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Due Date</label>
+                            <input type="date" id="todo-due-date">
+                        </div>
+                        <div class="input-group">
+                            <label>Category</label>
+                            <select id="todo-category" required>
+                                <!-- Populated by JS -->
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Priority</label>
+                            <select id="todo-priority">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Status</label>
+                            <select id="todo-status">
+                                <option value="Pending" selected>Pending</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn outline-btn" onclick="app.closeModals()">Cancel</button>
+                        <button type="submit" class="btn primary-btn">Save Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="category-modal" class="modal-backdrop hidden">
+            <div class="glass-modal">
+                <div class="modal-header">
+                    <h3>New Category</h3>
+                    <button class="close-btn" onclick="app.closeModals()">&times;</button>
+                </div>
+                <form id="category-form" onsubmit="app.saveCategory(event)">
+                    <div class="input-group">
+                        <label>Name</label>
+                        <input type="text" id="category-name" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn outline-btn" onclick="app.closeModals()">Cancel</button>
+                        <button type="submit" class="btn primary-btn">Save Category</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
