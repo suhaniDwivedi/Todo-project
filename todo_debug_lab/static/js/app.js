@@ -55,8 +55,19 @@ class App {
 
         const response = await fetch(`${API_BASE}${endpoint}`, options);
         if (!response.ok) {
-            if (response.status === 401) this.handleLogout();
-            throw await response.json();
+            if (response.status === 401) {
+                this.token = null;
+                localStorage.removeItem('token');
+                this.showAuth();
+                throw { error: 'Unauthorized' };
+            }
+            let errData;
+            try {
+                errData = await response.json();
+            } catch (e) {
+                errData = { error: `HTTP ${response.status} Error` };
+            }
+            throw errData;
         }
         return response.status !== 204 ? await response.json() : null;
     }
@@ -93,7 +104,12 @@ class App {
 
     async handleLogout() {
         if (this.token) {
-            try { await this.apiCall('/auth/logout/', 'POST'); } catch(e) {}
+            try { 
+                await this.apiCall('/auth/logout/', 'POST'); 
+            } catch(e) {
+                alert('Logout failed');
+                return; // Abort logout process so student can see the bug
+            }
         }
         this.token = null;
         localStorage.removeItem('token');
