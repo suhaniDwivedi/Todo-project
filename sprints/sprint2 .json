@@ -16,5 +16,23 @@
     ],
     "order_index": 1,
     "difficulty": "EASY"
+  },
+  {
+    "title": "Ticket 2 — Cannot Create Category",
+    "ticket_slug": "ticket-2",
+    "description": "Users are experiencing an error when they try to save a new category. The server fails to process the request because the category is not being associated with the logged-in user. Update the view to ensure the user is passed to the serializer.",
+    "xp_reward": 100,
+    "tasks": [
+      {
+        "title": "Task 2.2.1 — Associate Category with User",
+        "task_slug": "task-2-2-1",
+        "description": "In CategoryViewSet.perform_create located in categories/views.py, modify the serializer.save() call to explicitly pass user=self.request.user.",
+        "points": 100,
+        "method": "Django Test Client Assertion",
+        "order_index": 1
+      }
+    ],
+    "order_index": 2,
+    "difficulty": "EASY"
   }
 ]

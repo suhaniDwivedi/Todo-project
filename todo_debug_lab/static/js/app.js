@@ -21,6 +21,12 @@ class App {
         }
     }
 
+    // Custom Alert
+    customAlert(msg) {
+        document.getElementById('alert-message').innerText = msg;
+        document.getElementById('alert-modal').classList.remove('hidden');
+    }
+
     // Auth & Navigation
     showAuth() {
         document.getElementById('auth-section').classList.remove('hidden');
@@ -140,18 +146,23 @@ class App {
 
     showCategoryModal() {
         document.getElementById('category-form').reset();
+        document.getElementById('category-error').innerText = '';
         document.getElementById('category-modal').classList.remove('hidden');
     }
 
     async saveCategory(e) {
         e.preventDefault();
         const name = document.getElementById('category-name').value;
+        const btn = document.querySelector('#category-form button[type="submit"]');
+        if (btn) btn.disabled = true;
         try {
             await this.apiCall('/categories/', 'POST', { name });
             this.closeModals();
             this.fetchCategories();
         } catch (err) {
-            alert('Failed to save category');
+            document.getElementById('category-error').innerText = 'Failed to save category. Please try again.';
+        } finally {
+            if (btn) btn.disabled = false;
         }
     }
 
@@ -217,7 +228,7 @@ class App {
 
     showTodoModal() {
         if (this.categories.length === 0) {
-            alert("Please create a category first!");
+            this.customAlert("Please create a category first!");
             return;
         }
         document.getElementById('todo-form').reset();
@@ -268,7 +279,7 @@ class App {
             this.closeModals();
             this.fetchTodos();
         } catch (err) {
-            alert('Failed to save task');
+            this.customAlert('Failed to save task');
         }
     }
 
@@ -278,7 +289,7 @@ class App {
             await this.apiCall(`/todos/${id}/`, 'DELETE');
             this.fetchTodos();
         } catch (err) {
-            alert('Failed to delete task');
+            this.customAlert('Failed to delete task');
         }
     }
 

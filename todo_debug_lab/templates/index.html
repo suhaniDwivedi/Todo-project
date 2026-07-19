@@ -152,11 +152,21 @@
                         <label>Name</label>
                         <input type="text" id="category-name" required>
                     </div>
+                    <div id="category-error" class="error-msg" style="color: #ff4d4d; margin-bottom: 10px; font-size: 0.9em; text-align: center;"></div>
                     <div class="modal-actions">
                         <button type="button" class="btn outline-btn" onclick="app.closeModals()">Cancel</button>
                         <button type="submit" class="btn primary-btn">Save Category</button>
                     </div>
                 </form>
+            </div>
+        </div>
+
+        <!-- Custom Alert Modal -->
+        <div id="alert-modal" class="modal-backdrop hidden" style="z-index: 2000;">
+            <div class="glass-modal" style="max-width: 350px; text-align: center; margin: auto;">
+                <h3 style="margin-bottom: 1rem;">Alert</h3>
+                <p id="alert-message" style="margin-bottom: 2rem; color: var(--text-muted);"></p>
+                <button type="button" class="btn primary-btn" onclick="document.getElementById('alert-modal').classList.add('hidden')">OK</button>
             </div>
         </div>
     </div>
