@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Ticket 1 — Cannot Register New Users",
+    "ticket_slug": "ticket-1",
+    "description": "Users are reporting that they cannot create an account. Whenever they submit the registration form, they receive an 'Unauthorized' error. Investigate the RegisterView in authentication/views.py and ensure that the appropriate permission classes are applied so that anyone can register.",
+    "xp_reward": 100,
+    "tasks": [
+      {
+        "title": "Task 2.1.1 — Fix Registration Permissions",
+        "task_slug": "task-2-1-1",
+        "description": "Change the permission class on RegisterView from IsAuthenticated to AllowAny so that unauthenticated users can access the registration endpoint.",
+        "points": 100,
+        "method": "Django Test Client Assertion",
+        "order_index": 1
+      }
+    ],
+    "order_index": 1,
+    "difficulty": "EASY"
+  }
+]

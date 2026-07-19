@@ -87,7 +87,8 @@ class App {
             localStorage.setItem('token', this.token);
             this.init();
         } catch (err) {
-            document.getElementById('auth-error').innerText = 'Registration failed. Try a different username.';
+            const errorText = err.detail ? '401 Unauthorized' : 'Registration failed. Try a different username.';
+            document.getElementById('auth-error').innerText = errorText;
         }
     }
 
