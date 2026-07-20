@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Ticket 1 — Prevent Duplicate Category Names",
+    "ticket_slug": "ticket-1",
+    "description": "Users have reported that they can create multiple categories with the exact same name, which causes confusion when organizing their Todo items. Investigate the CategorySerializer in categories/serializers.py and implement validation to prevent a user from creating a duplicate category name.",
+    "xp_reward": 100,
+    "tasks": [
+      {
+        "title": "Task 4.1.1 — Enforce Unique Category Names",
+        "task_slug": "task-4-1-1",
+        "description": "In the validate_name method of CategorySerializer, uncomment the validation logic that checks the database for an existing category with the same name for the logged-in user.",
+        "points": 100,
+        "method": "Django Test Client Assertion",
+        "order_index": 1
+      }
+    ],
+    "order_index": 1,
+    "difficulty": "EASY"
+  }
+]
